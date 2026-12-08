@@ -1,26 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>API test</title></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roselle_AI | Breast Cancer Detection</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
 <body>
-  <button id="test">Test the model</button>            
-  <pre id="out"></pre>                                  
-  <script>
-    const sample = {                                    
-      "mean radius": 17.99, "mean perimeter": 122.8, "mean area": 1001,
-      "mean compactness": 0.2776, "mean concavity": 0.3001,
-      "mean concave points": 0.1471, "mean symmetry": 0.2419,
-      "mean fractal dimension": 0.07871, "mean texture": 10.38,
-      "mean smoothness": 0.1184
-    };
-    document.getElementById("test").onclick = async () => {     
-      const res = await fetch("/api/predict", {                  
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(sample)
-      });
-      document.getElementById("out").textContent =               
-        JSON.stringify(await res.json(), null, 2);
-    };
-  </script>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img class="ribbon-logo woman-logo" src="/static/img/logo.png" alt="Roselle_AI logo: a woman with a pink awareness ribbon">
+        <div><div class="brand-name">Roselle_AI</div><div class="tagline">DETECT · CARE · HOPE</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-page="home"><i data-lucide="house"></i>Home</button>
+        <button data-page="predict"><i data-lucide="activity"></i>Predict</button>
+        <button data-page="about"><i data-lucide="info"></i>About</button>
+      </nav>
+    </div>
+    <div class="side-bottom"><p>Made by :<b> Nada Khaldi </b> </p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Roselle_AI <span style="color:#d5a9c3"> / </span> <b id="crumb-name">Home</b></div>
+      <div class="top-actions"><div class="status" id="api-status">Connecting...</div><!-- From Uiverse.io by barisdogansutcu - https://uiverse.io/barisdogansutcu/tender-dingo-64
+     MIT License, Copyright (c) barisdogansutcu (Barış Doğan Sütçü) -->
+<div class="ts"><input class="ts-input" id="theme-toggle" type="checkbox" aria-label="Dark mode"><label class="ts-heart" for="theme-toggle"><i class="left"></i><i class="right"></i><i class="bottom"></i><div class="ts-round"></div></label></div></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          
+          <h1>Breast Cancer<br><span>Detection</span></h1>
+          <p class="lead">A machine-learning project supporting early breast cancer detection through data analysis.</p>
+          <div class="hero-actions"><button class="btn btn-primary" data-go="predict">Start prediction <i data-lucide="arrow-right"></i></button><button class="btn btn-outline" data-go="about">Explore project</button></div>
+        </div>
+        <div class="hero-art woman-hero" aria-hidden="true">
+          <img src="/static/img/hero.png" alt="">
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature"><div class="feature-icon"><i data-lucide="shield-check"></i></div><div><h3>Early Detection</h3><p>Support awareness and timely care</p></div></div>
+        <div class="feature"><div class="feature-icon"><i data-lucide="brain-circuit"></i></div><div><h3>AI-Powered Analysis</h3><p>Data-driven predictive models</p></div></div>
+        <div class="feature"><div class="feature-icon"><i data-lucide="heart-handshake"></i></div><div><h3>Care & Hope</h3><p>Technology with a human purpose</p></div></div>
+      </div>
+      
+    </section>
+
+    <section class="page" id="page-predict">
+      <div class="section-head">
+        <div>
+          <!-- <div class="eyebrow"><i data-lucide="activity" style="width:14px"></i> Prediction</div> -->
+          <h2 style="margin-top:15px">Tumor measurements</h2>
+          <p>Enter the 10 measurements, one step at a time.</p>
+        </div>
+      </div>
+      <div class="wizard-card">
+        <div class="wizard-progress" id="wizard-progress">
+          <button class="wizard-step active" type="button" data-step="1" aria-label="Step 1: Mean Radius">
+          <span class="wizard-number">1</span><span class="wizard-step-label">Radius</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="2" aria-label="Step 2: Mean Texture">
+          <span class="wizard-number">2</span><span class="wizard-step-label">Texture</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="3" aria-label="Step 3: Mean Perimeter">
+          <span class="wizard-number">3</span><span class="wizard-step-label">Perimeter</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="4" aria-label="Step 4: Mean Area">
+          <span class="wizard-number">4</span><span class="wizard-step-label">Area</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="5" aria-label="Step 5: Mean Smoothness">
+          <span class="wizard-number">5</span><span class="wizard-step-label">Smoothness</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="6" aria-label="Step 6: Mean Compactness">
+          <span class="wizard-number">6</span><span class="wizard-step-label">Compactness</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="7" aria-label="Step 7: Mean Concavity">
+          <span class="wizard-number">7</span><span class="wizard-step-label">Concavity</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="8" aria-label="Step 8: Mean Concave Points">
+          <span class="wizard-number">8</span><span class="wizard-step-label">Concave Points</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="9" aria-label="Step 9: Mean Symmetry">
+          <span class="wizard-number">9</span><span class="wizard-step-label">Symmetry</span>
+        </button>
+          <button class="wizard-step" type="button" data-step="10" aria-label="Step 10: Mean Fractal Dimension">
+          <span class="wizard-number">10</span><span class="wizard-step-label">Fractal Dimension</span>
+        </button>
+        </div>
+        <div class="wizard-count"><span id="current-step">01</span><span class="count-divider">/</span><span>10</span></div>
+        <div class="wizard-content">
+          <div class="wizard-feature-icon"><i id="wizard-icon" data-lucide="ruler"></i></div>
+          <div class="wizard-feature-title" id="wizard-title">Mean Radius</div>
+          <p class="wizard-description" id="wizard-description">The average distance from the center of the cell nucleus to its edge.</p>
+          <div class="slider-panel">
+            <div class="slider-value-row"><label for="feature-slider">Your value</label><output id="slider-value" for="feature-slider">14.50</output></div>
+            <input id="feature-slider" class="feature-slider" type="range" min="6.98" max="28.11" step="0.01" value="14.5">
+            <div class="slider-limits"><span id="slider-min">6.98</span><span id="slider-max">28.11</span></div>
+          </div>
+          <div class="wizard-hint"><i data-lucide="info"></i><span>Move the slider to choose a value. Your selected value appears above it.</span></div>
+        </div>
+        <p class="api-error" id="api-error" role="alert" hidden></p>
+        <div class="wizard-actions">
+          <button class="btn btn-outline" id="previous-step" disabled><i data-lucide="arrow-left"></i> Previous</button>
+          <button class="btn btn-primary" id="next-step">Next feature <i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-result">
+      <div class="section-head"><div><div class="eyebrow"><i data-lucide="chart-no-axes-combined" style="width:14px"></i> Analysis result</div><h2 style="margin-top:15px">Prediction summary</h2><p>Computed by the trained model from your 10 measurements.</p></div><button class="btn btn-outline" data-go="predict"><i data-lucide="rotate-ccw"></i> Try again</button></div>
+      <div class="result-layout">
+        <div class="result-main">
+          <div class="result-status" id="result-status"><div class="check" id="verdict-icon-box"><i data-lucide="check" style="width:25px"></i></div><div><h2 id="verdict">Benign</h2><p id="verdict-sub">Run a prediction to see the result.</p></div></div>
+          <div class="result-tiles">
+            <div class="tile"><span>Probability benign</span><b id="tile-benign">0%</b></div>
+            <div class="tile"><span>Probability malignant</span><b id="tile-malignant">0%</b></div>
+            <div class="tile"><span>Decision threshold</span><b id="tile-threshold">65%</b></div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-title">Where your result falls</div>
+            <div class="gauge-bar"><div class="zone zone-bad" id="zone-bad"><span>Malignant</span></div><div class="zone zone-ok" id="zone-ok"><span>Benign</span></div><i class="thr-tick" id="thr-tick"><em id="thr-label">65%</em></i><div class="pin" id="pin"><i class="pin-dot"></i><b class="pin-label" id="pin-label">0%</b></div></div>
+            <div class="gauge-scale"><span>0%</span><span>probability of benign</span><span>100%</span></div>
+          </div>
+          <div class="warn" id="range-warn" hidden><i data-lucide="triangle-alert"></i><span><b>Unusual values:</b> <span id="range-list"></span>. They are outside the range seen during training, so the result may be less reliable.</span></div>
+          <div class="notice"><i data-lucide="alert-circle"></i><span><b>Important:</b> This is a prediction from a machine learning model for educational purposes. It is not a medical diagnosis. Always consult a qualified healthcare professional.</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn btn-primary" id="download-report"><i data-lucide="download"></i> Download summary</button><button class="btn btn-outline" data-go="predict">New prediction</button></div>
+        </div>
+        <div class="result-side">
+          <img class="result-cells" src="/static/img/cells-result.png" alt="">
+          <h3>How to read this</h3>
+          <ol class="read-list"><li>The model gives the probability that the tumor is benign.</li><li>We compare it with the threshold, <b id="side-thr">65%</b>.</li><li>At or above it: <b>Benign</b>. Below it: <b>Malignant</b>.</li></ol>
+          <p class="read-note">The threshold is high on purpose, so that as few malignant tumors as possible are missed.</p>
+          <details class="inputs"><summary>Your 10 measurements</summary><dl id="inputs-list"></dl></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="hero" style="min-height:300px;grid-template-columns:1.15fr .85fr">
+        <div class="hero-copy">
+        <h1 style="font-size:clamp(34px,4vw,49px)">Roselle<span>_AI</span></h1><p class="lead">A machine learning academic project aimed at supporting early breast cancer detection through data analysis and predictive models.</p></div>
+        <div class="hero-art" style="height:280px"><div class="art-orbit" style="width:220px;height:220px"></div><div class="about-figure"><img class="about-lens" src="/static/img/cells-about.png" alt="Close-up of cells seen through a microscope"><span class="about-chip c1"><b>569</b> samples</span><span class="about-chip c2"><b>10</b> measurements</span></div></div>
+      </div>
+      <div class="about-grid">
+        <article class="about-card"><div class="mini-icon"><i data-lucide="database"></i></div><h3>Dataset</h3><p>Wisconsin Diagnostic Breast Cancer (WDBC): 569 samples (357 benign, 212 malignant). The model uses 10 mean measurements extracted from cell images.</p></article>
+        <article class="about-card"><div class="mini-icon"><i data-lucide="settings"></i></div><h3>Algorithms</h3><p>Logistic Regression with feature scaling, trained on 10 measurements. The decision threshold is set to 0.65 to reduce missed malignant cases.</p></article>
+      <article class="about-card" style="grid-column:1/-1"><div class="mini-icon"><i data-lucide="triangle-alert"></i></div><h3>Limitations</h3><p>The test set is small (114 cases), so results can change with other data. This is an educational project, not a medical diagnosis.</p></article></div>
+    <blockquote class="plain-quote">Early detection can save lives. That is the whole idea behind this project.</blockquote>
+      
+    </section>
+  <footer class="site-footer"><span>For learning only. It is not a medical diagnosis.</span></footer>
+  </main>
+</div>
+<script src="/static/js/script.js"></script>
 </body>
 </html>
