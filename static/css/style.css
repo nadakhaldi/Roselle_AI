@@ -105,5 +105,5 @@ h1,h2,h3{color:#3c1834}h1{line-height:1.08}.lead{color:#6e5368;line-height:1.72}
 @media(max-width:480px){.result-tiles{grid-template-columns:1fr 1fr}.result-tiles .tile:last-child{grid-column:1/-1}}
 .dark .topbar{background:#2a1a2c}.dark .crumb b{color:#fff0f8}
 
-/* Footer alignment: center the disclaimer across the content area */
-.site-footer{justify-content:center;text-align:center}
+/* Footer alignment: center the disclaimer across the full content width */
+.site-footer{display:block;width:100%;text-align:center;margin-left:auto;margin-right:auto}
