@@ -26,7 +26,7 @@ Submitted in partial fulfillment of the requirements of the module:
 **Fundamentals of Artificial Intelligence (FIA)**
 
 **Prepared by:** Nada Khaldi  
-**Supervised / Instructed by:** Mr. Abdelali Adel
+**Supervised / Instructed by:** Mr. Adel Abdelli
 
 [Insert submission date]
 
